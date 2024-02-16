@@ -10,8 +10,7 @@ I did not use the upstream GHA release workflow, because it assumes upstream bra
    git checkout -b d2iq/$BRANCH
    ```
 
-1.  Commit changes
-
+1.  Commit any changes
 
 1.  Create a tag
 
@@ -28,12 +27,12 @@ I did not use the upstream GHA release workflow, because it assumes upstream bra
     git push origin $RELEASE_TAG
     ```
 
-1.  Build container images
+1.  Build and push container images
 
     ```
-    make docker-build-all \
+    make docker-build-all\
         TAG=$RELEASE_TAG \
-        REGISTRY=ghcr.io/mesosphere \
+        REGISTRY=ghcr.io/mesosphere/cluster-api-provider-azure \
         IMAGE_NAME=cluster-api-azure-controller
     ```
 
@@ -42,7 +41,7 @@ I did not use the upstream GHA release workflow, because it assumes upstream bra
     ```
     make docker-publish-all \
         TAG=$RELEASE_TAG \
-        REGISTRY=ghcr.io/mesosphere \
+        REGISTRY=ghcr.io/mesosphere/cluster-api-provider-azure \
         IMAGE_NAME=cluster-api-azure-controller
     ```
 
